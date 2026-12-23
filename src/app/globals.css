@@ -1,0 +1,317 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/* Black, white and cool steel, taken from the logo and the photography.       */
+/* Archivo Expanded echoes the wide OLYMPEX lettering; Inter does the reading. */
+/* -------------------------------------------------------------------------- */
+
+@theme {
+  --color-onyx: #0b0c0f; /* the black of the hero photograph: keep the two in step */
+  --color-graphite: #1c1f26;
+  --color-graphite-bright: #3a4049;
+  --color-slate: #4d5866;
+  --color-silver: #b4bfcc; /* for dark surfaces */
+  --color-steel: #e4e8ed;
+  --color-steel-soft: #eef1f4;
+  --color-mist: #f5f6f8;
+  --color-mist-deep: #e9ebef;
+  --color-ink: #0b0c0f;
+  --color-muted: #59606b;
+  --color-line: #e1e4e9;
+
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  /* One column, shared by the header, every section and the footer. */
+  --edge: max(clamp(1.25rem, 4vw, 3rem), calc((100vw - 82rem) / 2));
+  --header-h: 4.5rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  img {
+    user-select: none;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-silver);
+  }
+  button:not(:disabled),
+  summary,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    padding-inline: var(--edge);
+  }
+  /* A full-width band of the page. */
+  .panel {
+    overflow: clip;
+  }
+  .panel-pad {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+  /* A rounded block that sits inside the column. */
+  .block-card {
+    margin-inline: var(--edge);
+    border-radius: var(--radius-panel);
+    overflow: clip;
+  }
+
+  /* Headlines: wide and tight, like the wordmark. */
+  .mega,
+  .display,
+  .title {
+    font-family: var(--font-display);
+    font-stretch: 118%;
+    font-weight: 680;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  .mega {
+    font-size: clamp(2.5rem, 4.3vw, 4.25rem);
+  }
+  .display {
+    font-size: clamp(1.9rem, 3vw, 3rem);
+  }
+  .title {
+    font-size: clamp(1.5rem, 2.1vw, 2.1rem);
+  }
+  /* The second line of a two-part headline: brushed metal on black. */
+  .metal {
+    background: linear-gradient(100deg, #f4f6f8 0%, #8e99a7 48%, #dfe5eb 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 0.08em;
+  }
+  .lede {
+    @apply text-muted max-w-xl text-base leading-relaxed sm:text-lg;
+  }
+  /* Hover is a smooth change of colour. */
+  .btn {
+    @apply inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full px-7 text-center text-[0.9rem] font-semibold select-none disabled:cursor-not-allowed disabled:opacity-50;
+    transition:
+      background-color 0.25s,
+      border-color 0.25s,
+      color 0.25s,
+      box-shadow 0.25s,
+      scale 0.15s;
+  }
+  .btn-sm {
+    @apply min-h-11 px-5 text-[0.85rem];
+  }
+  .btn-primary {
+    @apply bg-onyx text-white;
+  }
+  .btn-outline {
+    @apply border-ink/20 border;
+  }
+  .btn-light {
+    @apply text-onyx bg-white;
+  }
+  .btn-ghost {
+    @apply border border-white/25 text-white;
+  }
+  @media (hover: hover) {
+    .btn-primary:not(:disabled):hover {
+      @apply bg-graphite-bright;
+    }
+    .btn-outline:not(:disabled):hover {
+      @apply border-ink bg-ink/4;
+    }
+    .btn-light:not(:disabled):hover {
+      @apply bg-steel;
+    }
+    .btn-ghost:not(:disabled):hover {
+      @apply border-white/60 bg-white/10;
+    }
+  }
+  button:not(:disabled):active,
+  .btn:not(:disabled):active {
+    scale: 0.98;
+  }
+  .link {
+    @apply inline-flex items-center gap-1.5 py-1 text-sm font-semibold underline decoration-current/30 underline-offset-[6px] transition-colors hover:decoration-current;
+  }
+
+  /* A white box with a clear edge, so a field shows on white, paper and colour alike. */
+  .field {
+    @apply border-ink/18 hover:border-ink/40 focus:border-ink focus:ring-ink/8 text-ink min-h-13 w-full rounded-full border bg-white px-5 text-[0.95rem] outline-none transition-[border-color,box-shadow] duration-200 focus:ring-4;
+  }
+}
+
+/* The announcement strip. */
+.announce {
+  background: var(--color-onyx);
+}
+
+.rise {
+  animation: rise 0.6s var(--ease-out-quint) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+/* Fills the hero's progress bar. */
+@keyframes draw {
+  from {
+    scale: 0 1;
+  }
+}
+
+/* Accordion: animate native <details> where interpolate-size is supported. */
+details.accordion {
+  interpolate-size: allow-keywords;
+}
+details.accordion::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.4s var(--ease-out-quint),
+    content-visibility 0.4s allow-discrete;
+}
+details.accordion[open]::details-content {
+  block-size: auto;
+}
+details.accordion > summary {
+  list-style: none;
+}
+details.accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Hide scrollbars on horizontal scrollers while keeping them scrollable. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* The shop's search and filters: below the header, or at the top while it is away. */
+.catalog-bar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 20;
+  transition: top 0.3s;
+}
+body:has(header[data-hidden]):not(:has(header :focus-visible)) .catalog-bar {
+  top: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 100;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The phone menu is a native <dialog>. [data-open] is set just after it opens and
+   removed just before it closes, so it moves in both directions everywhere. */
+dialog.drawer {
+  @apply bg-onyx m-0 ml-auto h-dvh max-h-dvh w-full max-w-md p-0 text-white sm:rounded-l-[2rem];
+  translate: 100% 0;
+  transition: translate 0.3s cubic-bezier(0.4, 0, 0.7, 0.2);
+}
+dialog.drawer[data-open] {
+  translate: 0 0;
+  transition: translate 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+}
+dialog.drawer::backdrop {
+  background: rgb(11 12 15 / 0);
+  transition: background-color 0.3s;
+}
+dialog.drawer[data-open]::backdrop {
+  background: rgb(11 12 15 / 0.55);
+}
+dialog.drawer .stagger {
+  opacity: 0;
+  translate: 2.5rem 0;
+  transition:
+    opacity 0.15s,
+    translate 0.2s;
+}
+dialog.drawer[data-open] .stagger {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.35s ease,
+    translate 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  transition-delay: calc(var(--i) * 45ms + 90ms);
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Room under the footer for the phone tab bar, on the pages that show it. */
+@media (width < 64rem) {
+  body:has(.tabbar) footer.panel {
+    padding-bottom: 6.5rem;
+  }
+}
